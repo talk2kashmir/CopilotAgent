@@ -26,4 +26,13 @@ class CopilotAgentApplicationTests {
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).isEqualTo("it works!!");
     }
+
+    @Test
+    void versionEndpointReturnsExpectedMessage() {
+        ResponseEntity<String> response = restTemplate.getForEntity(
+                "http://localhost:" + port + "/version", String.class);
+
+        assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
+        assertThat(response.getBody()).isEqualTo("Application Version is v2");
+    }
 }
