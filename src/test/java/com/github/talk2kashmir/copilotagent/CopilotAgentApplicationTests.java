@@ -1,5 +1,7 @@
 package com.github.talk2kashmir.copilotagent;
 
+import java.time.Instant;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
@@ -34,5 +36,20 @@ class CopilotAgentApplicationTests {
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).isEqualTo("Application Version is v2");
+    }
+
+    @Test
+    void timeEndpointReturnsCurrentDateAndTime() {
+        Instant before = Instant.now();
+
+        ResponseEntity<String> response = restTemplate.getForEntity(
+                "http://localhost:" + port + "/time", String.class);
+
+        Instant after = Instant.now();
+        assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
+        assertThat(response.getBody()).isNotBlank();
+
+        Instant returnedTime = Instant.parse(response.getBody());
+        assertThat(returnedTime).isBetween(before, after);
     }
 }

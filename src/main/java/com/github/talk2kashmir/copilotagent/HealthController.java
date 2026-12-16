@@ -1,5 +1,7 @@
 package com.github.talk2kashmir.copilotagent;
 
+import java.time.Instant;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -14,5 +16,10 @@ public class HealthController {
     @GetMapping("/version")
     public String version() {
         return "Application Version is v2";
+    }
+
+    @GetMapping("/time")
+    public String time() {
+        return Instant.now().toString();
     }
 }
