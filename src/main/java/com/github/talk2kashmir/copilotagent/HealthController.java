@@ -10,4 +10,9 @@ public class HealthController {
     public String health() {
         return "it works!!";
     }
+
+    @GetMapping("/version")
+    public String version() {
+        return "Application Version is v2";
+    }
 }
