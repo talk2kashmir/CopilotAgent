@@ -1,6 +1,6 @@
 package com.github.talk2kashmir.copilotagent;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -40,16 +40,16 @@ class CopilotAgentApplicationTests {
 
     @Test
     void timeEndpointReturnsCurrentDateAndTime() {
-        LocalDateTime before = LocalDateTime.now();
+        Instant before = Instant.now();
 
         ResponseEntity<String> response = restTemplate.getForEntity(
                 "http://localhost:" + port + "/time", String.class);
 
-        LocalDateTime after = LocalDateTime.now();
+        Instant after = Instant.now();
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).isNotBlank();
 
-        LocalDateTime returnedTime = LocalDateTime.parse(response.getBody());
+        Instant returnedTime = Instant.parse(response.getBody());
         assertThat(returnedTime).isBetween(before, after);
     }
 }
